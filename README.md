@@ -1,13 +1,13 @@
 # 🔍 Rustlens
 
-**A blazing-fast Rust code inspector for the terminal**
+A blazing-fast Rust code inspector for the terminal.
 
 <div align="center">
 
 [![CI](https://github.com/yashksaini-coder/rustlens/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yashksaini-coder/rustlens/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/yashksaini-coder/rustlens/blob/main/LICENSE)
 [![Crates.io](https://img.shields.io/crates/v/rustlens?label=crates.io)](https://crates.io/crates/rustlens)
-[![Rust](https://img.shields.io/badge/Rust-1.70+-blue?logo=rust)](https://www.rust-lang.org/)
+[![Rust](https://img.shields.io/badge/Rust-1.75+-blue?logo=rust)](https://www.rust-lang.org/)
 
 </div>
 
@@ -18,7 +18,6 @@ Rustlens is a terminal-based application for exploring Rust codebases. It parses
 Built with [Ratatui](https://ratatui.rs) for a smooth, responsive TUI experience.
 
 [![Built With Ratatui](https://img.shields.io/badge/Built_With_Ratatui-000?logo=ratatui&logoColor=fff)](https://ratatui.rs/)
-
 
 ## ✨ Features
 
@@ -31,19 +30,20 @@ Built with [Ratatui](https://ratatui.rs) for a smooth, responsive TUI experience
   - Modules, Type aliases, Constants, Statics
 
 - **🔍 Smart Search** — Fuzzy matching with real-time filtering
-- **📋 Dependency Analysis** — Visualize `Cargo.toml` dependencies
+- **📋 Dependency Analysis** — Browse every crate in your dependency tree, drill into its items, and see crates.io metadata
+- **🤖 Copilot Chat** — Ask GitHub Copilot about the selected item (optional, needs the `copilot` CLI)
 - **🎨 Multiple Themes** — Default Dark, Nord, Catppuccin Mocha, Dracula
 - **⚡ Smooth Animations** — Selection highlights, tab transitions
 - **⌨️ Vim-style Navigation** — `j/k` for movement, `/` for search
+- **🖱️ Mouse Support** — Click a tab to switch to it
 
 ![Rustlens Crates Tab Demo](./images/image03.png)
-
 
 ## 📦 Installation
 
 ### From crates.io (recommended)
 
-With Rust and Cargo installed:
+With Rust 1.75+ and Cargo installed:
 
 ```bash
 cargo install rustlens
@@ -52,8 +52,8 @@ cargo install rustlens
 ### From source
 
 ```bash
-git clone https://github.com/yashksaini-coder/vizier.git
-cd vizier
+git clone https://github.com/yashksaini-coder/rustlens.git
+cd rustlens
 cargo install --path .
 # or: make install
 ```
@@ -65,17 +65,28 @@ See [Releases](https://github.com/yashksaini-coder/rustlens/releases) for Linux 
 ## 🚀 Usage
 
 ![Rustlens Copilot Chat Demo](./images/image04.png)
+
 ```bash
-# Cd into the project directory
+# Analyze the current directory (a Cargo project root or any folder with .rs files)
 cd path/to/rust-project
-# Analyze current directory (must be a Cargo project root or folder with .rs files)
 rustlens
+
+# Or pass the path
+rustlens path/to/rust-project
 ```
+
+Rustlens starts with the search box focused. Press `Tab` to move to the list; single-key shortcuts such as `1`–`4`, `t`, `?` and `q` work once focus is outside the search box.
+
+### Optional integrations
+
+- **Copilot chat (`C`)** runs the [GitHub Copilot CLI](https://github.com/github/copilot-cli). Install it and sign in so that `copilot` is on your `PATH`.
+- **`GITHUB_TOKEN`** raises the GitHub API limit used for repository stats in the Crates tab from 60 to 5000 requests per hour. Export it, or put it in a `.env` file in the directory you run from or in the analyzed project.
+- **Settings** are read from `config.yaml` in the `rustlens` folder of your config directory (`~/.config/rustlens/config.yaml` on Linux), if the file exists.
 
 ## ⌨️ Keyboard Shortcuts
 
 | Key | Action |
-|-----|--------|
+| --- | --- |
 | **Focus & panels** | |
 | `Tab` / `Shift+Tab` | Next / previous panel (search → list → inspector) |
 | `/` | Focus search |
@@ -111,7 +122,7 @@ make
 # Install development tools
 make dev-setup
 
-# Full check (format, lint, typecheck)
+# Full check (format, lint, typecheck, tests, unused deps, strict clippy on stable + beta)
 make check
 
 # Run linter
@@ -127,7 +138,7 @@ make release
 ## 📤 Releasing (maintainers)
 
 - **Publish to crates.io** (after `cargo login`): `make publish-dry-run` then `make publish`. The crate is published as **rustlens**.
-- **GitHub Release**: Push a version tag (e.g. `v0.1.0`). The [release workflow](.github/workflows/release.yml) builds binaries for Linux, macOS (Intel + Apple Silicon), and Windows and creates a release. Optionally set `CARGO_REGISTRY_TOKEN` in repo secrets to auto-publish to crates.io on tag push.
+- **GitHub Release**: Push a version tag (e.g. `v0.2.1`). The [release workflow](.github/workflows/release.yml) builds binaries for Linux, macOS (Intel + Apple Silicon), and Windows and creates a release. Optionally set `CARGO_REGISTRY_TOKEN` in repo secrets to auto-publish to crates.io on tag push.
 
 ## 🤝 Contributing
 
@@ -147,10 +158,12 @@ We use [Conventional Commits](https://www.conventionalcommits.org/). Examples:
 - `fix: correct parsing error`
 - `docs: update README`
 - `refactor!: change API structure` (breaking change)
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full workflow. Dependency updates arrive as weekly [Dependabot](.github/dependabot.yml) pull requests.
+
 ## Star History
 
 ![Star History Chart](https://api.star-history.com/svg?repos=yashksaini-coder/rustlens&type=date&legend=top-left)
-
 
 ## 📄 License
 
