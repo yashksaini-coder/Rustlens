@@ -56,7 +56,7 @@ fuzzy-matcher = "0.3"
 
 # Utilities
 unicode-width = "0.2"
-dirs = "6"
+dirs = "7"
 webbrowser = "1"
 dotenvy = "0.15"
 
