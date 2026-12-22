@@ -53,15 +53,6 @@ impl<'a> RustlensUi<'a> {
         if !self.show_help {
             return;
         }
-        let help_width = 62.min(area.width.saturating_sub(4));
-        let help_height = 30.min(area.height.saturating_sub(4));
-        let help_area = Rect {
-            x: area.x + (area.width - help_width) / 2,
-            y: area.y + (area.height - help_height) / 2,
-            width: help_width,
-            height: help_height,
-        };
-        Clear.render(help_area, buf);
         let help_text = vec![
             Line::from(Span::styled(
                 "⌨️  Keyboard Shortcuts",
@@ -165,6 +156,16 @@ impl<'a> RustlensUi<'a> {
                 self.theme.style_muted(),
             )),
         ];
+        // Size to the content (plus borders) so the last entries are not clipped.
+        let help_width = 62.min(area.width.saturating_sub(4));
+        let help_height = (help_text.len() as u16 + 2).min(area.height.saturating_sub(4));
+        let help_area = Rect {
+            x: area.x + (area.width - help_width) / 2,
+            y: area.y + (area.height - help_height) / 2,
+            width: help_width,
+            height: help_height,
+        };
+        Clear.render(help_area, buf);
         let help = Paragraph::new(help_text).block(
             Block::default()
                 .borders(Borders::ALL)
