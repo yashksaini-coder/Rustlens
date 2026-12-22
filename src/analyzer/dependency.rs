@@ -228,9 +228,7 @@ mod tests {
         let root = analyzer.root_package().expect("root package");
         assert_eq!(root.name, "rustlens");
         let tree = analyzer.dependency_tree(&root.name);
-        assert!(!tree.is_empty());
-        assert_eq!(tree[0].0, root.name);
-        assert_eq!(tree[0].1, 0);
+        assert_eq!(tree.first(), Some(&(root.name.clone(), 0)));
     }
 
     #[test]
