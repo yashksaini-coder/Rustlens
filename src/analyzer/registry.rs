@@ -413,6 +413,20 @@ mod tests {
     use super::*;
 
     #[test]
+    fn test_parse_cargo_toml_reads_package_metadata() {
+        let manifest = Path::new(env!("CARGO_MANIFEST_DIR")).join("Cargo.toml");
+        let (description, authors, license, repository, ..) =
+            CrateRegistry::parse_cargo_toml(&manifest);
+        assert!(description.is_some_and(|d| d.contains("Rust Code Inspector")));
+        assert_eq!(authors.len(), 1);
+        assert_eq!(license.as_deref(), Some("MIT"));
+        assert_eq!(
+            repository.as_deref(),
+            Some("https://github.com/yashksaini-coder/rustlens")
+        );
+    }
+
+    #[test]
     fn test_parse_crate_name_version() {
         let cases = vec![
             (
