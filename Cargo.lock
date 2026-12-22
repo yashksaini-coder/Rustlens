@@ -2025,7 +2025,7 @@ dependencies = [
  "serde",
  "serde_json",
  "serde_yaml",
- "syn 2.0.119",
+ "syn 3.0.10",
  "thiserror 2.0.21",
  "toml",
  "unicode-width",

@@ -235,7 +235,7 @@ impl RustAnalyzer {
         let visibility = Self::parse_visibility(&func.vis);
         let is_async = func.sig.asyncness.is_some();
         let is_const = func.sig.constness.is_some();
-        let is_unsafe = func.sig.unsafety.is_some();
+        let is_unsafe = matches!(func.sig.safety, syn::Safety::Unsafe(_));
 
         let generics = Self::extract_generics(&func.sig.generics);
         let parameters = Self::extract_parameters(&func.sig.inputs);
@@ -389,7 +389,7 @@ impl RustAnalyzer {
         let name = tr.ident.to_string();
         let visibility = Self::parse_visibility(&tr.vis);
         let is_unsafe = tr.unsafety.is_some();
-        let is_auto = tr.auto_token.is_some();
+        let is_auto = tr.modifiers.auto_token.is_some();
         let generics = Self::extract_generics(&tr.generics);
         let where_clause = Self::extract_where_clause(&tr.generics.where_clause);
 
@@ -466,12 +466,9 @@ impl RustAnalyzer {
         let trait_name = im
             .trait_
             .as_ref()
-            .map(|(_, path, _)| path.to_token_stream().to_string());
+            .map(|(path, _)| path.to_token_stream().to_string());
         let is_unsafe = im.unsafety.is_some();
-        let is_negative = im
-            .trait_
-            .as_ref()
-            .is_some_and(|(bang, _, _)| bang.is_some());
+        let is_negative = im.modifiers.polarity.is_some();
         let generics = Self::extract_generics(&im.generics);
         let where_clause = Self::extract_where_clause(&im.generics.where_clause);
 
@@ -519,7 +516,7 @@ impl RustAnalyzer {
                     Item::Trait(t) => item_names.push(format!("trait {}", t.ident)),
                     Item::Impl(i) => {
                         let ty = i.self_ty.to_token_stream().to_string();
-                        if let Some((_, path, _)) = &i.trait_ {
+                        if let Some((path, _)) = &i.trait_ {
                             item_names.push(format!("impl {} for {}", path.to_token_stream(), ty));
                         } else {
                             item_names.push(format!("impl {}", ty));
@@ -595,7 +592,7 @@ impl RustAnalyzer {
             visibility: Self::parse_visibility(&method.vis),
             is_async: method.sig.asyncness.is_some(),
             is_const: method.sig.constness.is_some(),
-            is_unsafe: method.sig.unsafety.is_some(),
+            is_unsafe: matches!(method.sig.safety, syn::Safety::Unsafe(_)),
             generics: Self::extract_generics(&method.sig.generics),
             parameters: Self::extract_parameters(&method.sig.inputs),
             return_type: Self::extract_return_type(&method.sig.output),
@@ -643,8 +640,10 @@ impl RustAnalyzer {
                     name: "self".to_string(),
                     ty: "Self".to_string(),
                     is_self: true,
-                    is_mut: recv.mutability.is_some(),
-                    is_ref: recv.reference.is_some(),
+                    // syn 3: `&mut self` keeps its `mut` inside the Reference kind.
+                    is_mut: recv.mutability.is_some()
+                        || matches!(recv.kind, syn::ReceiverKind::Reference(_, _, Some(_))),
+                    is_ref: matches!(recv.kind, syn::ReceiverKind::Reference(..)),
                 },
                 syn::FnArg::Typed(pat_type) => Parameter {
                     name: pat_type.pat.to_token_stream().to_string(),
