@@ -7,7 +7,7 @@ Your Rust codebase, revealed. Rustlens is a terminal inspector that parses a Rus
 [![CI](https://github.com/yashksaini-coder/rustlens/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yashksaini-coder/rustlens/actions/workflows/ci.yml)
 [![Crates.io](https://img.shields.io/crates/v/rustlens?label=crates.io)](https://crates.io/crates/rustlens)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/yashksaini-coder/rustlens/blob/main/LICENSE)
-[![Rust](https://img.shields.io/badge/Rust-1.75+-blue?logo=rust)](https://www.rust-lang.org/)
+[![Rust](https://img.shields.io/badge/Rust-1.91+-blue?logo=rust)](https://www.rust-lang.org/)
 [![Built With Ratatui](https://img.shields.io/badge/Built_With_Ratatui-000?logo=ratatui&logoColor=fff)](https://ratatui.rs/)
 
 </div>
@@ -51,7 +51,7 @@ Other features:
 
 ## Install
 
-From crates.io (needs Rust 1.75 or later):
+From crates.io (needs Rust 1.91 or later):
 
 ```bash
 cargo install rustlens

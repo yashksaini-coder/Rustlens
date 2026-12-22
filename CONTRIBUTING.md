@@ -5,7 +5,7 @@ Thank you for your interest in contributing to Rustlens! 🎉
 ## Getting Started
 
 1. **Fork the repository** and clone it locally
-2. **Install Rust** (1.75.0 or later): <https://rustup.rs/>
+2. **Install Rust** (1.91.0 or later): <https://rustup.rs/>
 3. **Set up development tools**:
 
    ```bash
