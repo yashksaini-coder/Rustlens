@@ -777,8 +777,8 @@ mod tests {
         if let AnalyzedItem::Struct(s) = &items[0] {
             assert_eq!(s.name, "Point");
             assert_eq!(s.fields.len(), 2);
-            assert!(s.derives.contains(&"Debug".to_string()));
-            assert!(s.derives.contains(&"Clone".to_string()));
+            assert!(s.derives.iter().any(|d| d == "Debug"));
+            assert!(s.derives.iter().any(|d| d == "Clone"));
         } else {
             panic!("Expected struct");
         }
