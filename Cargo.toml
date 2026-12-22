@@ -57,7 +57,7 @@ fuzzy-matcher = "0.3"
 # Utilities
 unicode-width = "0.2"
 dirs = "6"
-webbrowser = "0.8"
+webbrowser = "1"
 dotenvy = "0.15"
 
 # Dependency graph visualization
