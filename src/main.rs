@@ -358,7 +358,7 @@ fn handle_key_event(
         KeyCode::Char('g')
             if modifiers.is_empty() && !in_copilot_chat && app.focus != Focus::Search =>
         {
-            let _ = webbrowser::open("https://github.com/yashksaini-coder/vizier");
+            let _ = webbrowser::open("https://github.com/yashksaini-coder/rustlens");
             return;
         }
         KeyCode::Char('C')

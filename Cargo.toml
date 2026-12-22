@@ -8,8 +8,8 @@ license = "MIT"
 authors = ["yashksaini-coder <yashksaini89@gmail.com>"]
 keywords = ["tui", "inspector", "rust", "analyzer", "developer-tools"]
 categories = ["command-line-utilities", "development-tools"]
-repository = "https://github.com/yashksaini-coder/vizier"
-homepage = "https://github.com/yashksaini-coder/vizier"
+repository = "https://github.com/yashksaini-coder/rustlens"
+homepage = "https://github.com/yashksaini-coder/rustlens"
 documentation = "https://docs.rs/rustlens"
 readme = "README.md"
 
