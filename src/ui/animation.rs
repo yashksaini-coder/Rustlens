@@ -287,7 +287,7 @@ impl Pulse {
     }
 
     pub fn value(&self) -> f64 {
-        let sin = (self.phase.sin() + 1.0) / 2.0; // Normalize to 0-1
+        let sin = f64::midpoint(self.phase.sin(), 1.0); // Normalize to 0-1
         self.min_value + sin * (self.max_value - self.min_value)
     }
 }

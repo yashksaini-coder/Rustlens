@@ -33,7 +33,7 @@ fn draw_waves(frame: &mut Frame, area: Rect, phase: f64, theme: &Theme) {
         for col in 0..width {
             let t = (col as f64 / wave_len as f64) + row_phase;
             let wave = (t * std::f64::consts::TAU).sin();
-            let idx = ((wave + 1.0) * 0.5 * (WAVE_CHARS.len() - 1) as f64) as usize;
+            let idx = (f64::midpoint(wave, 1.0) * (WAVE_CHARS.len() - 1) as f64) as usize;
             let idx = idx.min(WAVE_CHARS.len() - 1);
             let c = WAVE_CHARS.chars().nth(idx).unwrap_or('~');
             line.push(c);
