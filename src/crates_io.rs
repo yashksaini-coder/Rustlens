@@ -33,8 +33,11 @@ const MAX_GITHUB_RESPONSE_BYTES: u64 = 64 * 1024;
 /// Request timeout.
 const TIMEOUT: Duration = Duration::from_secs(15);
 /// User-Agent: crates.io requires it for API requests.
-const USER_AGENT: &str =
-    "Rustlens/0.2 (Rust code inspector; https://github.com/yashksaini-coder/rustlens)";
+const USER_AGENT: &str = concat!(
+    "Rustlens/",
+    env!("CARGO_PKG_VERSION"),
+    " (Rust code inspector; https://github.com/yashksaini-coder/rustlens)"
+);
 
 /// Parse "https://github.com/owner/repo" or "https://github.com/owner/repo/" into Some(("owner", "repo")).
 fn parse_github_url(repo: &str) -> Option<(String, String)> {
