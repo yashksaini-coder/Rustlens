@@ -4,7 +4,9 @@ permissions: {}
 
 on:
   workflow_dispatch:
-  pull_request_target:
+  # pull_request, not pull_request_target: GitHub blocks the latter on public repos by default.
+  # Fork and Dependabot PRs get a read-only token, so the comment/label steps may not write.
+  pull_request:
     types:
       - opened
       - edited
@@ -40,6 +42,7 @@ jobs:
             revert
 
       - name: Add comment on invalid title
+        continue-on-error: true
         uses: marocchino/sticky-pull-request-comment@v2
         if: always() && (steps.check_pr_title.outputs.error_message != null)
         with:
@@ -59,6 +62,7 @@ jobs:
             > ${{ steps.check_pr_title.outputs.error_message }}
 
       - name: Delete comment when resolved
+        continue-on-error: true
         if: ${{ steps.check_pr_title.outputs.error_message == null }}
         uses: marocchino/sticky-pull-request-comment@v2
         with:
@@ -84,6 +88,7 @@ jobs:
           fi
 
       - name: Add breaking change label
+        continue-on-error: true
         if: steps.check.outputs.breaking == 'true'
         uses: actions/github-script@v7
         with:
