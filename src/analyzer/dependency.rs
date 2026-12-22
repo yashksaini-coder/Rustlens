@@ -78,14 +78,15 @@ impl DependencyAnalyzer {
 
         // Build dependency graph
         for package in &metadata.packages {
-            let node = graph.add_node(package.name.clone());
-            node_map.insert(package.name.clone(), node);
+            let name = package.name.to_string();
+            let node = graph.add_node(name.clone());
+            node_map.insert(name, node);
         }
 
         for package in &metadata.packages {
-            if let Some(&from_node) = node_map.get(&package.name) {
+            if let Some(&from_node) = node_map.get(package.name.as_str()) {
                 for dep in &package.dependencies {
-                    if let Some(&to_node) = node_map.get(&dep.name) {
+                    if let Some(&to_node) = node_map.get(dep.name.as_str()) {
                         graph.add_edge(from_node, to_node, ());
                     }
                 }
@@ -177,7 +178,7 @@ impl DependencyAnalyzer {
         let default_features = pkg.features.get("default").cloned().unwrap_or_default();
 
         CrateInfo {
-            name: pkg.name.clone(),
+            name: pkg.name.to_string(),
             version: pkg.version.to_string(),
             authors: pkg.authors.clone(),
             license: pkg.license.clone(),
