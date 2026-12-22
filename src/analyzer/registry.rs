@@ -167,7 +167,8 @@ impl CrateRegistry {
             Err(_) => return (None, vec![], None, None, None, vec![], vec![]),
         };
 
-        let toml: toml::Value = match content.parse() {
+        // Parse as a document (Table): in toml 0.9+, `Value: FromStr` parses a single value, not a file.
+        let toml: toml::Table = match content.parse() {
             Ok(t) => t,
             Err(_) => return (None, vec![], None, None, None, vec![], vec![]),
         };
