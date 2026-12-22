@@ -208,10 +208,12 @@ impl App {
     }
 
     fn analyze_directory(&mut self, analyzer: &RustAnalyzer, dir: &PathBuf) -> Result<()> {
-        for entry in std::fs::read_dir(dir)? {
-            let entry = entry?;
-            let path = entry.path();
-
+        // read_dir order is filesystem-dependent; sort so the item list is stable between runs.
+        let mut paths = std::fs::read_dir(dir)?
+            .map(|entry| entry.map(|e| e.path()))
+            .collect::<std::io::Result<Vec<_>>>()?;
+        paths.sort();
+        for path in paths {
             if path.is_dir() {
                 self.analyze_directory(analyzer, &path)?;
             } else if path.extension().is_some_and(|ext| ext == "rs") {
