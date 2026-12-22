@@ -785,6 +785,41 @@ mod tests {
     }
 
     #[test]
+    fn test_analyze_impl_receivers_and_safety() {
+        let source = r"
+            struct S;
+            impl S {
+                pub unsafe fn a(&mut self) {}
+                pub fn b(mut self) {}
+                pub fn c(&self) {}
+            }
+            unsafe impl Send for S {}
+        ";
+        let items = RustAnalyzer::new().analyze_source(source).unwrap();
+        let impls: Vec<_> = items
+            .iter()
+            .filter_map(|i| match i {
+                AnalyzedItem::Impl(im) => Some(im),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(impls.len(), 2);
+
+        let flags = |name: &str| {
+            let m = impls[0].methods.iter().find(|m| m.name == name).unwrap();
+            let recv = &m.parameters[0];
+            (m.is_unsafe, recv.is_self, recv.is_ref, recv.is_mut)
+        };
+        assert_eq!(flags("a"), (true, true, true, true));
+        assert_eq!(flags("b"), (false, true, false, true));
+        assert_eq!(flags("c"), (false, true, true, false));
+
+        assert_eq!(impls[1].trait_name.as_deref(), Some("Send"));
+        assert!(impls[1].is_unsafe);
+        assert!(!impls[1].is_negative);
+    }
+
+    #[test]
     fn test_analyze_enum() {
         let source = r#"
             pub enum Result<T, E> {
