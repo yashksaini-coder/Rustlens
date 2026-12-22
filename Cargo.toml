@@ -12,6 +12,8 @@ repository = "https://github.com/yashksaini-coder/rustlens"
 homepage = "https://github.com/yashksaini-coder/rustlens"
 documentation = "https://docs.rs/rustlens"
 readme = "README.md"
+# Screenshots and CI config are not needed to build; crates.io links README images to the repository.
+exclude = ["images/", ".github/"]
 
 [package.metadata.cargo-machete]
 # reqwest with "blocking" can pull in tokio; we use blocking client only, no direct tokio API
