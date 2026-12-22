@@ -27,8 +27,8 @@ path = "src/lib.rs"
 
 [dependencies]
 # TUI Framework
-ratatui = "0.29"
-crossterm = "0.28"
+ratatui = "0.30"
+crossterm = "0.29"
 
 # Code Parsing & Analysis
 syn = { version = "2.0", features = ["full", "extra-traits", "parsing"] }

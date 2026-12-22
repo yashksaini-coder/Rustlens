@@ -23,7 +23,7 @@ use ratatui::{
     buffer::Buffer,
     layout::{Constraint, Direction, Layout, Rect},
     style::Style,
-    widgets::{block::BorderType, Block, Borders, Widget},
+    widgets::{Block, BorderType, Borders, Widget},
 };
 
 /// Main Rustlens UI widget — data and builder; rendering is delegated to block modules.
