@@ -226,7 +226,7 @@ help:
 	@echo "  typecheck    Typecheck the code"
 	@echo "  fmt          Check code format"
 	@echo "  fmt-fix      Fix code format"
-	@echo "  check        Format + Lint + Typecheck + Test"
+	@echo "  check        Format + Lint + Typecheck + Test + Machete + strict Clippy (stable, beta)"
 	@echo "  fix          Apply format + lint + clippy auto-fixes (fmt-fix, lint-fix, clippy-fix)"
 	@echo "  dev-setup    Install required Rust components"
 	@echo "  clippy       Run strict clippy (pedantic, etc)"
